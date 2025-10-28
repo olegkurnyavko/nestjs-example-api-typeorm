@@ -3,6 +3,9 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class AppService {
   getHello(): string {
+
+    console.log('PORT2: ', process.env.PORT);
+
     return 'Hello World!';
   }
 }
