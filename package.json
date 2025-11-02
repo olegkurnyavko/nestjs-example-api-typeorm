@@ -6,6 +6,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "migration:generate": "npm run build && npx typeorm migration:generate src/database/migrations/new-migration -d dist/database/config/data-source.js",
+    "migration:run": "npm run build && npx typeorm migration:run -d dist/database/config/data-source.js",
+    "migration:revert": "npx typeorm migration:revert -d dist/database/config/data-source.js",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
