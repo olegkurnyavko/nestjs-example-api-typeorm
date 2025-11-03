@@ -5,12 +5,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../user/user.entity';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-
+import { JwtStrategy } from './strategies/jwt.strategy';
+import { PassportModule } from '@nestjs/passport';
 
 import type { StringValue } from 'ms';
+import { UserModule } from '../user/user.module';
 
 @Module({
   imports: [
+    UserModule,
+    PassportModule.register({defaultStrategy: 'jwt'}),
     TypeOrmModule.forFeature([User]),
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -22,6 +26,7 @@ import type { StringValue } from 'ms';
     })
   ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [AuthService, JwtStrategy],
+  exports: [AuthService, JwtModule]
 })
 export class AuthModule {}
