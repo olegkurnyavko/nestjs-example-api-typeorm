@@ -20,8 +20,13 @@ export class AuthController {
     }
 
     @Post('signin')
-    signin(): { message: string, errCode: number, token: string } {
-        return { "message": "Аутентификация выполнена", "errCode": 0, "token": "" };
+    async signin(@Body() body: { email: string, password: string }) {
+
+        const { email, password } = body;
+
+        const data = await this.authService.signin(email, password);
+
+        return data;
     }
 
     @Post('recovery')
