@@ -1,23 +1,15 @@
-// src/database/migrations/1762080596360-new-migration.ts
-import { MigrationInterface, QueryRunner } from 'typeorm';
+import { MigrationInterface, QueryRunner } from "typeorm";
 
-/**
- * Предположения по схемам (совпадает с твоим User):
- *   - users: id (number), email (unique), password_hash, name (nullable), createdAt, updatedAt
- *   - tasks: id (number), title, description (nullable), status (строка), userId (FK -> users.id), createdAt, updatedAt
- *
- * Если у тебя в tasks FK называется иначе (например, user_id) — замени ниже имя колонки.
- */
+export class NewMigration1762184198275 implements MigrationInterface {
 
-export class NewMigration1762080596360 implements MigrationInterface {
     public async up(queryRunner: QueryRunner): Promise<void> {
         // 1) вставим пользователей с уникальным доменом, чтобы легко чистить в down()
         await queryRunner.query(`
-      INSERT INTO users (email, password_hash, name, createdAt, updatedAt)
+      INSERT INTO users (email, passwordHash, name, role, createdAt, updatedAt)
       VALUES
-        ('alice@example.local', '$2b$10$dummyhashalice', 'Alice', NOW(), NOW()),
-        ('bob@example.local',   '$2b$10$dummyhashbob',   'Bob',   NOW(), NOW()),
-        ('eva@example.local',   '$2b$10$dummyhasheva',   'Eva',   NOW(), NOW())
+        ('alice@example.local', '$2b$10$dummyhashalice', 'Alice', 'user', NOW(), NOW()),
+        ('bob@example.local',   '$2b$10$dummyhashbob',   'Bob',   'user', NOW(), NOW()),
+        ('eva@example.local',   '$2b$10$dummyhasheva',   'Eva',   'user', NOW(), NOW())
     `);
 
         // 2) вытащим id пользователей
@@ -44,13 +36,15 @@ export class NewMigration1762080596360 implements MigrationInterface {
     public async down(queryRunner: QueryRunner): Promise<void> {
         // Удаляем только то, что вставили: сначала дочерние записи
         await queryRunner.query(`
-      DELETE t FROM tasks t
-      JOIN users u ON u.id = t.userId
-      WHERE u.email LIKE '%@example.local'
-    `);
+            DELETE t FROM tasks t
+            JOIN users u ON u.id = t.userId
+            WHERE u.email LIKE '%@example.local'
+        `);
 
         await queryRunner.query(`
-      DELETE FROM users WHERE email LIKE '%@example.local'
-    `);
+            DELETE FROM users WHERE email LIKE '%@example.local'
+        `);
     }
+
+
 }

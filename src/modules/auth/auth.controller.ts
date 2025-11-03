@@ -1,11 +1,22 @@
-import { Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { UserRole } from '../user/user.entity';
 
 @Controller()
 export class AuthController {
 
+    constructor(private readonly authService: AuthService) { }
+
     @Post('signup')
-    signup(): { message: string, errCode: number, data: any[] } {
-        return { "message": "Пользователь зарегистрирован", "errCode": 0, "data": [] };
+    async signup(
+        @Body() body: { email: string, password: string, name?: string, role?: UserRole }
+    ) {
+
+        const { email, password, name, role } = body;
+
+        const data = await this.authService.signup(email, password, name, role);
+
+        return data;
     }
 
     @Post('signin')
