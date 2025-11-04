@@ -7,9 +7,9 @@ export class NewMigration1762184198275 implements MigrationInterface {
         await queryRunner.query(`
       INSERT INTO users (email, passwordHash, name, role, createdAt, updatedAt)
       VALUES
-        ('alice@example.local', '$2b$10$dummyhashalice', 'Alice', 'user', NOW(), NOW()),
-        ('bob@example.local',   '$2b$10$dummyhashbob',   'Bob',   'user', NOW(), NOW()),
-        ('eva@example.local',   '$2b$10$dummyhasheva',   'Eva',   'user', NOW(), NOW())
+        ('alice@example.local', '$2b$10$4XiRqAgmUHPXzaBvRwjwweLclBglsPgz3qlLaSiHu6is.PW91jOn.', 'Alice', 'admin', NOW(), NOW()),
+        ('bob@example.local',   '$2b$10$4XiRqAgmUHPXzaBvRwjwweLclBglsPgz3qlLaSiHu6is.PW91jOn.', 'Bob',   'user',  NOW(), NOW()),
+        ('eva@example.local',   '$2b$10$4XiRqAgmUHPXzaBvRwjwweLclBglsPgz3qlLaSiHu6is.PW91jOn.', 'Eva',   'user',  NOW(), NOW())
     `);
 
         // 2) вытащим id пользователей
@@ -26,8 +26,8 @@ export class NewMigration1762184198275 implements MigrationInterface {
         await queryRunner.query(`
       INSERT INTO tasks (title, description, status, userId, createdAt, updatedAt)
       VALUES
-        ('Write docs',    'Draft README for the project', 'TODO',        '${byEmail['alice@example.local']}', NOW(), NOW()),
-        ('Fix bug #42',   'Null check in service layer',  'IN_PROGRESS', '${byEmail['alice@example.local']}', NOW(), NOW()),
+        ('Write docs',    'Draft README for the project', 'TODO',        '${byEmail['eva@example.local']}', NOW(), NOW()),
+        ('Fix bug #42',   'Null check in service layer',  'IN_PROGRESS', '${byEmail['bob@example.local']}', NOW(), NOW()),
         ('Add e2e tests', 'Cover auth flows',             'TODO',        '${byEmail['bob@example.local']}',   NOW(), NOW()),
         ('Refactor repo', 'Split modules',                'DONE',        '${byEmail['eva@example.local']}',   NOW(), NOW())
     `);
